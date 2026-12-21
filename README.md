@@ -1,1 +1,4 @@
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&size=16&duration=3000&pause=100&color=58a6ff&center=false&vCenter=true&width=435&lines=If+I+can+imagine+it%2C+I%27ll+try+building+it...;Unknown+stack%3F+No+problem%2C+I+learn+as+I+go.;Driven+by+curiosity" alt="If I can imagine it, I'll try building it... Unknown stack? No problem, I learn as I go. Driven by curiosity" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./typing-light.svg">
+  <img src="./typing.svg" width="100%" alt="Welcome to my GitHub... If I have an idea, I'll find a way to build it. Unknown stack? No problem, I learn as I go. Driven by curiosity">
+</picture>
