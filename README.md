@@ -1,16 +1,17 @@
-## Hi there 👋
+```bash
+$ whoami
+MiguelSousa7 — developer
 
-<!--
-**MiguelSousa7/MiguelSousa7** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+$ cat skills.txt
+javascript · typescript · python · react · node · docker · git · linux
 
-Here are some ideas to get you started:
+$ contact --all
+email: o-teu@email.com
+linkedin: in/O-TEU-PERFIL
+```
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&duration=3000&pause=600&color=00ff9c&center=false&vCenter=true&width=435&lines=Developer%20based%20in%20Portugal;JavaScript%2C%20TypeScript%2C%20Python;React%2C%20Node.js%2C%20Docker" alt="Developer based in Portugal" />
+
+<img src="https://raw.githubusercontent.com/MiguelSousa7/MiguelSousa7/output/stats.svg" alt="Estatísticas de contribuições" />
+
+<img src="https://raw.githubusercontent.com/MiguelSousa7/MiguelSousa7/output/snake.svg" width="100%" alt="Animação das contribuições" />
