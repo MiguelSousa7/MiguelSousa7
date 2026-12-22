@@ -1,0 +1,137 @@
+name: snake
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?color_snake=#00e5ff&color_dots=#0b1620,#004d40,#00875a,#00c97b,#00ff9c
+
+      - name: Gerar cartao de estatisticas
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          sudo mkdir -p dist && sudo chown -R "$USER" dist
+          python3 - <<'PY'
+          import json, os, urllib.request
+          q = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}"
+          req = urllib.request.Request("https://api.github.com/graphql",
+              data=json.dumps({"query": q, "variables": {"u": os.environ["GH_USER"]}}).encode(),
+              headers={"Authorization": "bearer " + os.environ["GH_TOKEN"]})
+          cal = json.load(urllib.request.urlopen(req))["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          days = [d["contributionCount"] for w in cal["weeks"] for d in w["contributionDays"]]
+          best = run = 0
+          for c in days:
+              run = run + 1 if c else 0
+              best = max(best, run)
+          past = days if days[-1] else days[:-1]
+          now = 0
+          for c in reversed(past):
+              if not c:
+                  break
+              now += 1
+          svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" font-family="monospace" text-anchor="middle">'
+          svg += '<rect x="1" y="1" width="598" height="158" rx="6" fill="#02060a" stroke="#00e5ff" stroke-width="2"/>'
+          items = [(cal["totalContributions"], "CONTRIBUICOES"), (now, "SEQUENCIA ATUAL"), (best, "MAIOR SEQUENCIA")]
+          for i, (value, label) in enumerate(items):
+              x = 100 + i * 200
+              svg += f'<text x="{x}" y="80" font-size="42" font-weight="bold" fill="#eaffff">{value}</text>'
+              svg += f'<text x="{x}" y="112" font-size="14" fill="#00ff9c">{label}</text>'
+          svg += '<text x="300" y="144" font-size="11" fill="#7df9ff">ultimos 12 meses</text></svg>'
+          os.makedirs("dist", exist_ok=True)
+          open("dist/stats.svg", "w").write(svg)
+          PY
+
+      - name: Gerar cartao terminal
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          sudo mkdir -p dist && sudo chown -R "$USER" dist
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime
+          from xml.sax.saxutils import escape
+
+          # ===== EDITA AQUI =====
+          INFO = [
+              ("title", "miguel@sousa"),
+              ("OS", "Windows, Linux"),
+              ("Uptime", "{uptime}"),
+              ("Host", "Portugal"),
+              ("Role", "Developer"),
+              ("IDE", "VS Code"),
+              None,
+              ("Languages.Programming", "JavaScript, TypeScript, Python"),
+              ("Languages.Computer", "HTML, CSS, JSON, YAML"),
+              ("Languages.Real", "Portuguese, English"),
+              None,
+              ("Interests.Software", "Web/Mobile, ML, QoS monitoring"),
+              ("Interests.Hardware", "IoT"),
+              ("Interests.Creative", "3D design"),
+              None,
+              ("section", "Contact"),
+              ("Email", "o-teu@email.com"),
+              ("LinkedIn", "o-teu-perfil"),
+              None,
+              ("section", "GitHub Stats"),
+              ("Public.Repos", "{repos}"),
+              ("Stars", "{stars}"),
+              ("Commits.LastYear", "{commits}"),
+              ("Followers", "{followers}"),
+          ]
+          # ======================
+
+          q = "query($u:String!){user(login:$u){createdAt followers{totalCount} repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC){totalCount nodes{stargazerCount}} contributionsCollection{totalCommitContributions}}}"
+          req = urllib.request.Request("https://api.github.com/graphql",
+              data=json.dumps({"query": q, "variables": {"u": os.environ["GH_USER"]}}).encode(),
+              headers={"Authorization": "bearer " + os.environ["GH_TOKEN"]})
+          u = json.load(urllib.request.urlopen(req))["data"]["user"]
+          days = (datetime.date.today() - datetime.date.fromisoformat(u["createdAt"][:10])).days
+          stats = {
+              "uptime": f"{days // 365} years, {days % 365} days on GitHub",
+              "repos": u["repositories"]["totalCount"],
+              "stars": sum(r["stargazerCount"] for r in u["repositories"]["nodes"]),
+              "commits": u["contributionsCollection"]["totalCommitContributions"],
+              "followers": u["followers"]["totalCount"],
+          }
+
+          themes = {
+              "info.svg": ("#161b22", "#c9d1d9", "#ffa657", "#a5d6ff", "#616e7f"),
+              "info-light.svg": ("#f6f8fa", "#24292f", "#953800", "#0a3069", "#8c959f"),
+          }
+          os.makedirs("dist", exist_ok=True)
+          for name, (bg, fg, key, val, dot) in themes.items():
+              out, y = [], 36
+              for row in INFO:
+                  if row:
+                      k, v = row
+                      if k in ("title", "section"):
+                          t = v if k == "title" else "- " + v
+                          out.append(f'<text x="24" y="{y}" fill="{fg}">{escape(t)} {"-" * (64 - len(t))}</text>')
+                      else:
+                          dots = "." * max(2, 24 - len(k))
+                          out.append(f'<text x="24" y="{y}"><tspan fill="{dot}">. </tspan><tspan fill="{key}">{k}</tspan><tspan fill="{dot}">: {dots} </tspan><tspan fill="{val}">{escape(v.format(**stats))}</tspan></text>')
+                  y += 22
+              svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 {y}" width="640" font-family="Consolas,Menlo,monospace" font-size="15">'
+                     f'<rect width="640" height="{y}" rx="12" fill="{bg}"/>' + "".join(out) + "</svg>")
+              open("dist/" + name, "w").write(svg)
+          PY
+
+      - uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
