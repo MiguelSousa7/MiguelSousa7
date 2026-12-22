@@ -64,25 +64,23 @@ jobs:
           import json, os, urllib.request, datetime
           from xml.sax.saxutils import escape
 
-          # ===== EDITA AQUI =====
           INFO = [
               ("title", "miguel@sousa"),
-              ("OS", "Windows, Linux"),
               ("Uptime", "{uptime}"),
               ("Host", "Portugal"),
               ("Role", "Developer"),
-              ("IDE", "VS Code"),
               None,
-              ("Languages.Programming", "JavaScript, TypeScript, Python"),
-              ("Languages.Computer", "HTML, CSS, JSON, YAML"),
-              ("Languages.Real", "Portuguese, English"),
+              ("Languages.Programming", "Python, JavaScript/TypeScript, PHP, SQL"),
+              ("Frameworks", "FastAPI, Laravel, React, React Native Expo, Vue")
+              ("Tools", "Git, Docker, Figma, LucidChart"),
+              ("Languages.Real", "Portuguese, English, Spanish"),
               None,
-              ("Interests.Software", "Web/Mobile, ML, QoS monitoring"),
+              ("Interests.Software", "Web/Mobile, ML, QoS monitoring, 3D"),
               ("Interests.Hardware", "IoT"),
-              ("Interests.Creative", "3D design"),
+              ("Interests.Creative", "FL studio"),
               None,
               ("section", "Contact"),
-              ("Email", "o-teu@email.com"),
+              ("Email", "miguelsousabrg@gmail.com"),
               ("LinkedIn", "o-teu-perfil"),
               None,
               ("section", "GitHub Stats"),
