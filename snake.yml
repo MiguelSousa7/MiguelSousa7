@@ -67,7 +67,6 @@ jobs:
           INFO = [
               ("title", "miguel@sousa"),
               ("Uptime", "{uptime}"),
-              ("Host", "Portugal"),
               ("Role", "Developer"),
               None,
               ("Languages.Programming", "Python, JavaScript/TypeScript, PHP, SQL"),
@@ -81,13 +80,11 @@ jobs:
               None,
               ("section", "Contact"),
               ("Email", "miguelsousabrg@gmail.com"),
-              ("LinkedIn", "o-teu-perfil"),
               None,
               ("section", "GitHub Stats"),
               ("Public.Repos", "{repos}"),
               ("Stars", "{stars}"),
               ("Commits.LastYear", "{commits}"),
-              ("Followers", "{followers}"),
           ]
           # ======================
 
