@@ -111,8 +111,8 @@ jobs:
               "info.svg": (
                   "#02060a",  # Background
                   "#dceeff",  # Texto normal
-                  "#00e5ff",  # Chaves - Indigo
-                  "#818cf8",  # Valores - Cyan
+                  "#00e5ff",  # Chaves - Cyan
+                  "#818cf8",  # Valores - Indigo
                   "#53657a",  # Separadores
               ),
               "info-light.svg": (
@@ -131,10 +131,11 @@ jobs:
                       k, v = row
                       if k in ("title", "section"):
                           t = v if k == "title" else "- " + v
-                          out.append(f'<text x="24" y="{y}" fill="{fg}">{escape(t)} {"-" * (94 - len(t))}</text>')
+                          out.append(f'<text x="24" y="{y}" fill="{fg}" textLength="852" lengthAdjust="spacingAndGlyphs">{escape(t)} {"-" * (93 - len(t))}</text>')
                       else:
-                          dots = "." * max(2, 24 - len(k))
-                          out.append(f'<text x="24" y="{y}"><tspan fill="{dot}">. </tspan><tspan fill="{key}">{k}</tspan><tspan fill="{dot}">: {dots} </tspan><tspan fill="{val}">{escape(v.format(**stats))}</tspan></text>')
+                          value = v.format(**stats)
+                          dots = "." * max(2, 94 - 5 - len(k) - len(value))
+                          out.append(f'<text x="24" y="{y}" textLength="852" lengthAdjust="spacingAndGlyphs"><tspan fill="{dot}">. </tspan><tspan fill="{key}">{k}</tspan><tspan fill="{dot}">: {dots} </tspan><tspan fill="{val}">{escape(value)}</tspan></text>')
                   y += 22
               svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {y}" width="900" font-family="Consolas,Menlo,monospace" font-size="15">'
                      f'<rect width="900" height="{y}" rx="12" fill="{bg}"/>' + "".join(out) + "</svg>")
