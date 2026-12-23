@@ -64,32 +64,27 @@ jobs:
           import json, os, urllib.request, datetime
           from xml.sax.saxutils import escape
 
-          # ===== EDITA AQUI =====
           INFO = [
               ("title", "miguel@sousa"),
-              ("OS", "Windows, Linux"),
               ("Uptime", "{uptime}"),
-              ("Host", "Portugal"),
               ("Role", "Developer"),
-              ("IDE", "VS Code"),
               None,
-              ("Languages.Programming", "JavaScript, TypeScript, Python"),
-              ("Languages.Computer", "HTML, CSS, JSON, YAML"),
-              ("Languages.Real", "Portuguese, English"),
+              ("Languages.Programming", "Python, JavaScript/TypeScript, PHP, SQL"),
+              ("Frameworks", "FastAPI, Laravel, React, React Native Expo, Vue"),
+              ("Tools", "Git, Docker, Figma, LucidChart"),
+              ("Languages.Real", "Portuguese, English, Spanish"),
               None,
-              ("Interests.Software", "Web/Mobile, ML, QoS monitoring"),
+              ("Interests.Software", "Web/Mobile, ML, QoS monitoring, 3D"),
               ("Interests.Hardware", "IoT"),
-              ("Interests.Creative", "3D design"),
+              ("Interests.Creative", "FL studio"),
               None,
               ("section", "Contact"),
-              ("Email", "o-teu@email.com"),
-              ("LinkedIn", "o-teu-perfil"),
+              ("Email", "miguelsousabrg@gmail.com"),
               None,
               ("section", "GitHub Stats"),
               ("Public.Repos", "{repos}"),
               ("Stars", "{stars}"),
               ("Commits.LastYear", "{commits}"),
-              ("Followers", "{followers}"),
           ]
           # ======================
 
@@ -108,8 +103,20 @@ jobs:
           }
 
           themes = {
-              "info.svg": ("#161b22", "#c9d1d9", "#ffa657", "#a5d6ff", "#616e7f"),
-              "info-light.svg": ("#f6f8fa", "#24292f", "#953800", "#0a3069", "#8c959f"),
+              "info.svg": (
+                  "#02060a",  # Background
+                  "#dceeff",  # Texto normal
+                  "#00e5ff",  # Chaves - Cyan
+                  "#818cf8",  # Valores - Indigo
+                  "#53657a",  # Separadores
+              ),
+              "info-light.svg": (
+                  "#f6f8fa",
+                  "#24292f",
+                  "#007c91",
+                  "#4f46e5",
+                  "#8c959f",
+              ),
           }
           os.makedirs("dist", exist_ok=True)
           for name, (bg, fg, key, val, dot) in themes.items():
@@ -119,13 +126,13 @@ jobs:
                       k, v = row
                       if k in ("title", "section"):
                           t = v if k == "title" else "- " + v
-                          out.append(f'<text x="24" y="{y}" fill="{fg}">{escape(t)} {"-" * (64 - len(t))}</text>')
+                          out.append(f'<text x="24" y="{y}" fill="{fg}">{escape(t)} {"-" * (94 - len(t))}</text>')
                       else:
                           dots = "." * max(2, 24 - len(k))
                           out.append(f'<text x="24" y="{y}"><tspan fill="{dot}">. </tspan><tspan fill="{key}">{k}</tspan><tspan fill="{dot}">: {dots} </tspan><tspan fill="{val}">{escape(v.format(**stats))}</tspan></text>')
                   y += 22
-              svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 {y}" width="640" font-family="Consolas,Menlo,monospace" font-size="15">'
-                     f'<rect width="640" height="{y}" rx="12" fill="{bg}"/>' + "".join(out) + "</svg>")
+              svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {y}" width="900" font-family="Consolas,Menlo,monospace" font-size="15">'
+                     f'<rect width="900" height="{y}" rx="12" fill="{bg}"/>' + "".join(out) + "</svg>")
               open("dist/" + name, "w").write(svg)
           PY
 
