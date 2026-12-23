@@ -93,9 +93,14 @@ jobs:
               data=json.dumps({"query": q, "variables": {"u": os.environ["GH_USER"]}}).encode(),
               headers={"Authorization": "bearer " + os.environ["GH_TOKEN"]})
           u = json.load(urllib.request.urlopen(req))["data"]["user"]
-          days = (datetime.date.today() - datetime.date.fromisoformat(u["createdAt"][:10])).days
+          born = datetime.date(2003, 1, 11)
+          today = datetime.date.today()
+          months = (today.year - born.year) * 12 + today.month - born.month - (today.day < born.day)
+          y0, m0 = divmod(born.month - 1 + months, 12)
+          last = datetime.date(born.year + y0, m0 + 1, born.day)
+          age = f"{months // 12} years, {months % 12} months, {(today - last).days} days"
           stats = {
-              "uptime": f"{days // 365} years, {days % 365} days on GitHub",
+              "uptime": age,
               "repos": u["repositories"]["totalCount"],
               "stars": sum(r["stargazerCount"] for r in u["repositories"]["nodes"]),
               "commits": u["contributionsCollection"]["totalCommitContributions"],
@@ -106,15 +111,15 @@ jobs:
               "info.svg": (
                   "#02060a",  # Background
                   "#dceeff",  # Texto normal
-                  "#00e5ff",  # Chaves - Cyan
-                  "#818cf8",  # Valores - Indigo
+                  "#818cf8",  # Chaves - Indigo
+                  "#00e5ff",  # Valores - Cyan
                   "#53657a",  # Separadores
               ),
               "info-light.svg": (
                   "#f6f8fa",
                   "#24292f",
-                  "#007c91",
                   "#4f46e5",
+                  "#007c91",
                   "#8c959f",
               ),
           }
