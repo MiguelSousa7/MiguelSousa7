@@ -111,7 +111,7 @@ jobs:
               "info.svg": (
                   "#02060a",  # Background
                   "#dceeff",  # Texto normal
-                  "#818cf8",  # Chaves - Indigo
+                  "#6366f1",  # Chaves - Indigo
                   "#00e5ff",  # Valores - Cyan
                   "#53657a",  # Separadores
               ),
